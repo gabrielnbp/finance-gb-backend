@@ -4,27 +4,14 @@ spring:
     url: jdbc:postgresql://localhost:5432/finance_gb_db
     username: finance_gb_user
     password: finance_gb_password
-    driver-class-name: org.postgresql.Driver
-
   #JPA / Hibernate
   jpa:
     hibernate:
-      #update: Garante que o Hibernate crie ou atualize as tabelas automaticamente
-      ddl-auto: update
+      #validate: o Hibernate só confere se as entidades batem com o schema; quem cria as tabelas é o Flyway
+      ddl-auto: validate
     show-sql: true
     properties:
       hibernate:
         format_sql: true
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
-
-  #Kafka
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      group-id: finance-gb-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  flyway:
+    enabled: true
